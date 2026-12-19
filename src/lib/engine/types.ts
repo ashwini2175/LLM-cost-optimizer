@@ -70,27 +70,34 @@ export interface WorkloadLine {
 // Cost after each lever. Each step starts from the previous step's cost.
 export interface LineResult {
     lineId: string;
-    currentCost: number;             // monthly, before any change
 
-    recommendedModelId: string;      // same as current if no downgrade is better
+    // Original monthly cost before optimization.
+    currentCost: number;
 
-    // Cost after applying each lever, in this order:
-    afterDowngrade: number;
+    // Model selected after comparing downgrade and routing.
+    recommendedModelId: string;
+
+    // Cost after selecting the best model.
+    afterModelSelection: number;
+
+    // Cost after applying caching.
     afterCaching: number;
-    afterBatch: number;
-    afterRouting: number;
-    afterCommitted: number;          // the final optimised cost
 
-    // Money saved by each lever (used for the chart)
+    // Cost after applying batch discounts.
+    afterBatch: number;
+
+    // Final cost after committed-capacity discount.
+    afterCommitted: number;
+
+    // Savings contributed by each optimization.
     savings: {
-        downgrade: number;
+        modelSelection: number;
         caching: number;
         batch: number;
-        routing: number;
         committed: number;
     };
 
-    reason: string;                  // one sentence shown on the results page
+    reason: string;
 }
 
 export interface Report {
